@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <link rel="stylesheet" href="css/style.css">
+   <title>Document</title>
+</head>
+
+<body>
+
+
+   <div class="form-card">
+
+      <!-- cabeçalho -->
+      <div class="form-header">
+         <h1>Formulário de contato</h1>
+         <p>Preencha os dados abaixo</p>
+      </div>
+
+      <form action="#" method="POST" id="meuFormulario">
+         <!-- Linha dupla: Nome + Sobrenome -->
+         <div class="row-duo">
+            <div class="field-group">
+               <label for="nome">Nome <span class="required">*</span></label>
+               <input type="text" id="nome" name="nome" placeholder="Seu nome" required>
+            </div>
+            <div class="field-group">
+               <label for="sobrenome">Sobrenome</label>
+               <input type="text" id="sobrenome" name="sobrenome" placeholder="Sobrenome">
+            </div>
+         </div>
+
+         <!-- Email -->
+         <div class="field-group">
+            <label for="email">E-mail <span class="required">*</span></label>
+            <input type="email" id="email" name="email" placeholder="exemplo@dominio.com" required>
+         </div>
+
+         <!-- Telefone -->
+         <div class="field-group">
+            <label for="telefone">Telefone</label>
+            <input type="tel" id="telefone" name="telefone" placeholder="(00) 00000-0000">
+         </div>
+
+         <!-- País / select -->
+         <div class="field-group">
+            <label for="pais">País <span class="required">*</span></label>
+            <select id="pais" name="pais" required>
+               <option value="" disabled selected>Selecione seu país</option>
+               <option value="BR">Brasil</option>
+               <option value="PT">Portugal</option>
+               <option value="AO">Angola</option>
+               <option value="MZ">Moçambique</option>
+               <option value="CV">Cabo Verde</option>
+               <option value="outro">Outro</option>
+            </select>
+         </div>
+
+         <!-- Interesses (checkboxes) -->
+         <div class="field-group">
+            <label>Áreas de interesse</label>
+            <div class="inline-group">
+               <label class="checkbox-item">
+                  <input type="checkbox" name="interesses" value="tecnologia"> Tecnologia
+               </label>
+               <label class="checkbox-item">
+                  <input type="checkbox" name="interesses" value="design"> Design
+               </label>
+               <label class="checkbox-item">
+                  <input type="checkbox" name="interesses" value="marketing"> Marketing
+               </label>
+               <label class="checkbox-item">
+                  <input type="checkbox" name="interesses" value="negocios"> Negócios
+               </label>
+            </div>
+         </div>
+
+         <!-- Gênero (radio) -->
+         <div class="field-group">
+            <label>Gênero <span class="required">*</span></label>
+            <div class="inline-group">
+               <label class="radio-item">
+                  <input type="radio" name="genero" value="masculino" required> Masculino
+               </label>
+               <label class="radio-item">
+                  <input type="radio" name="genero" value="feminino" required> Feminino
+               </label>
+               <label class="radio-item">
+                  <input type="radio" name="genero" value="outro" required> Outro
+               </label>
+               <label class="radio-item">
+                  <input type="radio" name="genero" value="prefiro-nao-dizer" required> Prefiro não dizer
+               </label>
+            </div>
+         </div>
+
+         <!-- Mensagem (textarea) -->
+         <div class="field-group">
+            <label for="mensagem">Mensagem <span class="required">*</span></label>
+            <textarea id="mensagem" name="mensagem" placeholder="Escreva sua mensagem aqui..." required></textarea>
+         </div>
+
+         <!-- Botão de envio -->
+         <button type="submit" class="btn-submit">
+            <span>Enviar</span>
+            <span style="font-size:1.3rem;">→</span>
+         </button>
+
+         <div class="footnote">
+            <span>*</span> Campos obrigatórios
+         </div>
+      </form>
+   </div>
+
+
+   <!-- Adicione antes do fechamento </body> -->
+   <script>
+      document.getElementById('meuFormulario').addEventListener('submit', async function (e) {
+         e.preventDefault();
+
+         // Coletar dados do formulário
+         const formData = new FormData(this);
+         const dados = {
+            nome: formData.get('nome'),
+            sobrenome: formData.get('sobrenome'),
+            email: formData.get('email'),
+            telefone: formData.get('telefone'),
+            pais: formData.get('pais'),
+            interesses: formData.getAll('interesses'),
+            genero: formData.get('genero'),
+            mensagem: formData.get('mensagem')
+         };
+
+         try {
+            const response = await fetch('http://localhost:3000/api/contato', {
+               method: 'POST',
+               headers: {
+                  'Content-Type': 'application/json',
+               },
+               body: JSON.stringify(dados)
+            });
+
+            const resultado = await response.json();
+
+            if (resultado.sucesso) {
+               alert('✅ ' + resultado.mensagem);
+               this.reset(); // Limpa o formulário
+            } else {
+               alert('❌ ' + resultado.mensagem);
+            }
+         } catch (erro) {
+            console.error('Erro:', erro);
+            alert('❌ Erro ao enviar formulário. Verifique se o servidor está rodando.');
+         }
+      });
+   </script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+</body>
+
+</html>
