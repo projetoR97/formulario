@@ -1,0 +1,272 @@
+* {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(145deg, #f6f9fc 0%, #e9f1f8 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1.5rem;
+        }
+
+        /* Card do formulário */
+        .form-card {
+            background-color: #ffffff;
+            max-width: 640px;
+            width: 100%;
+            padding: 2.5rem 2.8rem;
+            border-radius: 2rem;
+            box-shadow: 0 20px 40px -12px rgba(0, 20, 30, 0.25),
+                        0 8px 24px -6px rgba(0, 0, 0, 0.05);
+            transition: transform 0.2s ease;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(2px);
+        }
+
+        .form-card:hover {
+            transform: scale(1.003);
+        }
+
+        /* Cabeçalho */
+        .form-header {
+            margin-bottom: 2rem;
+            text-align: left;
+        }
+
+        .form-header h1 {
+            font-size: 2rem;
+            font-weight: 600;
+            color: #0b2b3d;
+            letter-spacing: -0.02em;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .form-header h1::before {
+            content: "📋";
+            font-size: 2rem;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.05));
+        }
+
+        .form-header p {
+            color: #49748b;
+            font-weight: 400;
+            font-size: 1rem;
+            margin-top: 0.3rem;
+            border-left: 3px solid #7fc1d9;
+            padding-left: 0.9rem;
+            background: #f0f7fc;
+            border-radius: 0 8px 8px 0;
+            padding: 0.5rem 0.9rem;
+            display: inline-block;
+        }
+
+        /* Grupos de campo */
+        .field-group {
+            margin-bottom: 1.6rem;
+        }
+
+        label {
+            display: block;
+            font-weight: 500;
+            font-size: 0.9rem;
+            color: #1a4052;
+            margin-bottom: 0.4rem;
+            letter-spacing: -0.01em;
+        }
+
+        label .required {
+            color: #d45c5c;
+            margin-left: 2px;
+            font-weight: 600;
+        }
+
+        /* Inputs, selects, textarea */
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            background-color: #fbfdff;
+            border: 1.5px solid #d9e5ed;
+            border-radius: 14px;
+            transition: all 0.2s ease;
+            color: #142f3d;
+            outline: none;
+            box-shadow: 0 2px 4px rgba(0, 20, 30, 0.02);
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: #3e8eb0;
+            background-color: #ffffff;
+            box-shadow: 0 0 0 4px rgba(62, 142, 176, 0.15);
+        }
+
+        input::placeholder,
+        textarea::placeholder {
+            color: #a6bccb;
+            font-weight: 400;
+            font-size: 0.9rem;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 110px;
+        }
+
+        select {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2349748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+            background-size: 1.1rem;
+            cursor: pointer;
+        }
+
+        /* Checkbox e radio personalizados */
+        .inline-group {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 1.8rem 2rem;
+            padding-top: 0.3rem;
+        }
+
+        .checkbox-item,
+        .radio-item {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-size: 0.95rem;
+            color: #1e4357;
+            cursor: pointer;
+        }
+
+        .checkbox-item input,
+        .radio-item input {
+            width: 1.2rem;
+            height: 1.2rem;
+            accent-color: #3e8eb0;
+            margin: 0;
+            flex-shrink: 0;
+            cursor: pointer;
+            box-shadow: none;
+            border: 1.5px solid #b7cfdd;
+        }
+
+        .checkbox-item input:checked,
+        .radio-item input:checked {
+            border-color: #3e8eb0;
+        }
+
+        /* linha dupla para nome e sobrenome */
+        .row-duo {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.2rem;
+        }
+
+        .row-duo .field-group {
+            flex: 1 1 160px;
+            margin-bottom: 0;
+        }
+
+        /* Botão */
+        .btn-submit {
+            width: 100%;
+            padding: 1rem 1.8rem;
+            background: #1d5a74;
+            border: none;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: white;
+            letter-spacing: 0.3px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            box-shadow: 0 8px 18px -6px rgba(29, 90, 116, 0.35);
+            margin-top: 0.8rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.6rem;
+        }
+
+        .btn-submit:hover {
+            background: #124a61;
+            transform: translateY(-2px);
+            box-shadow: 0 14px 24px -8px rgba(18, 74, 97, 0.4);
+        }
+
+        .btn-submit:active {
+            transform: scale(0.98);
+            box-shadow: 0 6px 12px -4px rgba(18, 74, 97, 0.3);
+        }
+
+        .btn-submit i {
+            font-size: 1.2rem;
+            line-height: 1;
+        }
+
+        /* Aviso de campos obrigatórios */
+        .footnote {
+            font-size: 0.8rem;
+            color: #6d8fa2;
+            margin-top: 1.5rem;
+            text-align: center;
+            border-top: 1px solid #e3eef6;
+            padding-top: 1.5rem;
+            letter-spacing: 0.2px;
+        }
+
+        .footnote span {
+            color: #d45c5c;
+        }
+
+        /* Responsividade */
+        @media (max-width: 550px) {
+            .form-card {
+                padding: 1.8rem 1.2rem;
+                border-radius: 1.5rem;
+            }
+            .form-header h1 {
+                font-size: 1.7rem;
+            }
+            .row-duo {
+                flex-direction: column;
+                gap: 0.2rem;
+            }
+            .row-duo .field-group {
+                flex: 1 1 auto;
+            }
+            .inline-group {
+                gap: 0.8rem 1.2rem;
+            }
+            .btn-submit {
+                font-size: 1rem;
+                padding: 0.9rem 1rem;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .form-card {
+                padding: 1.2rem 0.8rem;
+            }
+            .inline-group {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.6rem;
+            }
+        }
+
+        
